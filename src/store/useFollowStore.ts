@@ -9,12 +9,22 @@ interface Connection {
   addressee?: {
     id: number;
     fullName: string;
+    name?: string;
     avatarUrl?: string;
+    avatar?: string;
+    profileImage?: string;
+    userImage?: string;
+    headline?: string;
   };
   requester?: {
     id: number;
     fullName: string;
+    name?: string;
     avatarUrl?: string;
+    avatar?: string;
+    profileImage?: string;
+    userImage?: string;
+    headline?: string;
   };
 }
 

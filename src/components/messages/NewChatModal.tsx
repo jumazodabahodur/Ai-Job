@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { X, Search, ChevronRight, Loader2 } from "lucide-react";
 import { useSearchStore, searchUsers, closeSearch } from "../../store/useSearchStore";
 import { useMessageStore, fetchParticipantProfile } from "../../store/useMessageStore";
-import { useUserStore, fetchAllUsers } from "../../store/useUserStore";
 import { useLanguageStore } from "../../store/useLanguageStore";
 import { resolveImageUrl } from "../../lib/imageUtils";
 import { BLANK_AVATAR } from "../../lib/constants";
@@ -11,26 +10,27 @@ import { useThemeStore } from "../../store/useThemeStore";
 export default function NewChatModal({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }) {
   const [query, setQuery] = useState("");
   const { searchResults, isLoading } = useSearchStore();
-  const { users, isLoading: usersLoading } = useUserStore();
   const { conversations, setActiveConversation } = useMessageStore();
   const { t } = useLanguageStore();
   const theme = useThemeStore((state) => state.theme);
 
+  // Сбрасываем поиск при закрытии
   useEffect(() => {
-    if (isOpen && users.length === 0) {
-      fetchAllUsers();
+    if (!isOpen) {
+      setQuery("");
+      closeSearch();
     }
   }, [isOpen]);
 
+  // Debounced поиск через API
   useEffect(() => {
-    const delayDebounceFn = setTimeout(() => {
-      if (query.length > 0) {
-        searchUsers(query, users);
+    const timer = setTimeout(() => {
+      if (query.length > 1) {
+        searchUsers(query);
       }
-    }, 200);
-
-    return () => clearTimeout(delayDebounceFn);
-  }, [query, users]);
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [query]);
 
 
 
@@ -64,7 +64,7 @@ export default function NewChatModal({ isOpen, onClose }: { isOpen: boolean, onC
   };
 
 
-  const displayUsers = query.length > 0 ? searchResults : users.slice(0, 8);
+  const displayUsers = searchResults;
   const userProfiles = useMessageStore((state) => state.userProfiles);
 
   // Correct way to trigger background fetches for the current list of users
@@ -116,9 +116,24 @@ export default function NewChatModal({ isOpen, onClose }: { isOpen: boolean, onC
 
         {/* Results */}
         <div className="flex-1 overflow-y-auto max-h-[440px] px-4 pb-6">
-          <div className="space-y-1">
-            {displayUsers.map((user) => {
-              // Get the profile from cache (reactively)
+        <div className="space-y-1">
+            {/* Пустое состояние — подсказка */}
+            {query.length === 0 && !isLoading && (
+              <div className="py-10 text-center text-slate-400">
+                <Search size={32} className="mx-auto mb-3 opacity-20" />
+                <p className="text-[14px] font-medium">Type a name to search users</p>
+              </div>
+            )}
+
+            {/* Спиннер при загрузке */}
+            {isLoading && (
+              <div className="py-8 flex justify-center">
+                <Loader2 size={24} className="animate-spin text-[#1877f2]" />
+              </div>
+            )}
+
+            {/* Результаты */}
+            {!isLoading && displayUsers.map((user) => {
               const cachedProfile = userProfiles[Number(user.id)] || userProfiles[String(user.id)];
 
               return (
@@ -130,7 +145,6 @@ export default function NewChatModal({ isOpen, onClose }: { isOpen: boolean, onC
                   }`}
                 >
                   {(() => {
-                    // Try to find ANY avatar field in either the cached profile or the raw user object
                     const avatar = resolveImageUrl(
                       cachedProfile?.avatarUrl || 
                       cachedProfile?.avatar || 
@@ -143,7 +157,6 @@ export default function NewChatModal({ isOpen, onClose }: { isOpen: boolean, onC
                       user.image ||
                       user.userImage
                     );
-                    
                     return (
                       <img 
                         src={avatar || BLANK_AVATAR} 
@@ -165,7 +178,8 @@ export default function NewChatModal({ isOpen, onClose }: { isOpen: boolean, onC
               );
             })}
 
-            {!isLoading && query.length > 0 && searchResults.length === 0 && (
+            {/* Не найдено */}
+            {!isLoading && query.length > 1 && searchResults.length === 0 && (
               <div className="py-12 text-center text-slate-400">
                 <p>No results found for "{query}"</p>
               </div>

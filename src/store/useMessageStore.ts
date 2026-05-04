@@ -12,8 +12,12 @@ interface Message {
 interface Conversation {
   id: number;
   participantId?: number;
+  userId?: number;
   participantName: string;
   participantAvatar: string;
+  avatarUrl?: string;
+  fullName?: string;
+  name?: string;
   lastMessage?: string;
   updatedAt: string;
 }

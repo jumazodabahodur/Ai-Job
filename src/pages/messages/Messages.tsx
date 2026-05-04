@@ -2,7 +2,7 @@ import { useEffect, useState, useRef } from "react";
 import { 
   Search, MoreHorizontal, SquarePen, Phone, Video, Info, 
   Image as ImageIcon, Paperclip, Mic, Gift, Smile, Send, Bot,
-  Home, Compass, MessageSquare, Bell, Settings, Bookmark, PlusCircle, Trash2
+  MessageSquare, Bell, PlusCircle, Trash2
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useMessageStore, fetchConversations, fetchMessages, sendMessage, draftAiMessage } from "../../store/useMessageStore";

@@ -4,7 +4,6 @@ import {
   MapPin, Filter, ChevronDown, Clock, Users,
   CheckCircle, Zap, LayoutGrid, List, Moon
 } from "lucide-react";
-import { Link } from "react-router-dom";
 import { useJobStore, fetchJobs, searchJobs, fetchRecommendedJobs, type Job } from "../store/useJobStore";
 import { useAuthStore } from "../store/useAuthStore";
 import { useLanguageStore } from "../store/useLanguageStore";
@@ -16,8 +15,6 @@ import { useThemeStore } from "../store/useThemeStore";
 
 export default function Jobs() {
   const { jobs, recommendedJobs, isLoading } = useJobStore();
-  const myUser = useAuthStore((state) => state.user);
-  const { t } = useLanguageStore();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedJob, setSelectedJob] = useState<Job | null>(null);
   const theme = useThemeStore((state) => state.theme);

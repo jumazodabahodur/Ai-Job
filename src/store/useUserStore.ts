@@ -5,6 +5,11 @@ export interface User {
   id: number;
   fullName: string;
   avatarUrl?: string;
+  avatar?: string;
+  profileImage?: string;
+  image?: string;
+  userImage?: string;
+  email?: string;
   headline?: string;
 }
 

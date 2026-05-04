@@ -5,7 +5,7 @@ import { Search, Home, Users, Calendar, Bell, MessageSquare, Plus, Bookmark, Log
 
 import { useProfile, fetchProfile, fetchMyProfile } from "../store/useProfile";
 import { usePostStore } from "../store/usePostStore";
-import { useSearchStore, searchUsers, closeSearch } from "../store/useSearchStore";
+import { useSearchStore, searchUsers, closeSearch, preloadUsers } from "../store/useSearchStore";
 import { logoutUser } from "../store/useAuthStore";
 import { useLanguageStore } from "../store/useLanguageStore";
 import { useMessageStore } from "../store/useMessageStore";
@@ -32,6 +32,8 @@ export default function Header() {
     if (userId && !myProfile.userId) {
       fetchMyProfile(userId);
     }
+    // Предзагружаем список юзеров в фоне для быстрого поиска
+    preloadUsers();
   }, [userId, myProfile.userId]);
 
 

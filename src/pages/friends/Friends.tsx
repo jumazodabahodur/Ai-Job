@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useFollowStore, fetchConnections, fetchPendingConnections, respondToConnection, unfollowUser } from '../../store/useFollowStore';
 import Header from '../../components/Header';
 import Sidebar from '../../components/layout/Sidebar';

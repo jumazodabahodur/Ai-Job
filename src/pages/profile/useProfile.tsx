@@ -408,10 +408,10 @@ export default function UserProfile() {
           {/* TABS */}
           <div className={`flex justify-center gap-8 md:gap-16 -mt-px border-t md:border-none ${theme === 'dark' ? 'border-[#3e4042]' : 'border-slate-100'}`}>
             {[
-              { id: 'posts', name: 'POSTS', icon: <Grid size={16} mdSize={12} /> },
-              { id: 'saved', name: 'SAVED', icon: <Bookmark size={16} mdSize={12} /> },
-              { id: 'reposts', name: 'REPOSTS', icon: <Repeat size={16} mdSize={12} /> },
-              { id: 'tagged', name: 'TAGGED', icon: <Users size={16} mdSize={12} /> },
+              { id: 'posts', name: 'POSTS', icon: <Grid size={16} /> },
+              { id: 'saved', name: 'SAVED', icon: <Bookmark size={16} /> },
+              { id: 'reposts', name: 'REPOSTS', icon: <Repeat size={16} /> },
+              { id: 'tagged', name: 'TAGGED', icon: <Users size={16} /> },
             ].map((tab) => (
               <button 
                 key={tab.id}
@@ -506,7 +506,8 @@ export default function UserProfile() {
         <LogoutModal
           isOpen={isLogoutModalOpen}
           onClose={() => setIsLogoutModalOpen(false)}
-          onConfirm={() => logoutUser(navigate)} 
+          onConfirm={() => logoutUser(navigate)}
+          t={t}
         />
 
         {/* Edit Profile Modal */}

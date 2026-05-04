@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { 
-  Search, Home, Users, Calendar, Bell, MessageSquare, 
-  Clock, Settings, Bookmark, Grid, Video, FileText, ShoppingBag,
-  MoreHorizontal, Share2, MessageCircle, ThumbsUp
+  Bookmark, Grid, Video, FileText, ShoppingBag
 } from "lucide-react";
 import { usePostStore, fetchSavedPosts } from "../store/usePostStore";
 import { useProfile } from "../store/useProfile";
@@ -11,8 +8,6 @@ import { useLanguageStore } from "../store/useLanguageStore";
 import PostItem from "../components/PostItem";
 import Header from "../components/Header";
 import Sidebar from "../components/layout/Sidebar";
-
-import { BLANK_AVATAR } from "../lib/constants";
 
 export default function SavedPosts() {
   const savedPosts = usePostStore((state) => state.savedPosts);
